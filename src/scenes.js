@@ -1,41 +1,62 @@
 // -----------------------------------------------------------------------------
-// Scene actions (SDK v0.14+, Gladys 5.1+).
+// Scene actions: operations a scene author places in a scene. Each one is
+// declared in the manifest `scene_actions` (key, fields, outputs) and handled
+// here by the same `key`; index.js registers them with `gladys.onSceneAction`.
 //
-// A scene action is an OPERATION a scene author places in a scene, with
-// parameters and a result: "identify this device", "take a snapshot", "clean
-// these rooms". Each one is declared in the manifest `scene_actions` field
-// (key, label, `fields` in the config_schema grammar, scalar `outputs`) and
-// handled here, keyed by that same `key`; index.js registers every entry with
-// `gladys.onSceneAction(key, ...)`.
+// Scene TRIGGERS are the other direction: the poll fires them with
+// `publishSceneEvent` (see src/devices/waterHeater.js).
 //
-// Scene TRIGGERS are the other direction ("this happened"): they are fired by
-// the device that observes the event, see src/devices/motionSensor.js.
-//
-// The rules that matter:
-//   - `fields` arrive RESOLVED: scene variables substituted, defaults applied,
-//     validated by the core; a `"source": "devices"` field is the chosen
-//     device external_id;
-//   - resolve an object of the declared `outputs` (scalars only), readable by
-//     the following actions of the scene, or `undefined` for none. Keys not
-//     declared in the manifest are dropped by the core;
-//   - throwing fails THIS action only: the scene logs it and continues. A
-//     scene action is never a condition: return an output and let the scene
-//     author gate on it;
-//   - never fire a scene event as a consequence of a received action: a scene
-//     bound to that event would loop through the integration.
+// Rules: `fields` arrive resolved; resolve an object of the declared
+// `outputs` (scalars only); throwing fails THIS action only; never fire a
+// scene event as a consequence of an action (a scene could loop).
 // -----------------------------------------------------------------------------
 
 import { createLogger } from '@gladysassistant/integration-sdk';
-import { signalDevice } from './devices/index.js';
+import { commands, platformIdOf, refreshAll, runCommand } from './devices/waterHeater.js';
 
 const logger = createLogger({ name: 'scenes' });
 
+// The `"source": "devices"` fields hold the external_id of the chosen device.
+function heaterId(gladys, externalId) {
+  const id = platformIdOf(gladys, { external_id: String(externalId) });
+  if (!id) {
+    throw new Error(`Not an OSO Energy water heater: ${externalId}`);
+  }
+  return id;
+}
+
 export const SCENE_ACTIONS = {
-  // The ack is awaited under the action's `timeout_seconds` (15 s in the
-  // manifest), counted from the moment the scene reaches the action.
-  async identify_device(gladys, { fields, config }) {
-    logger.info(`Scene action identify_device <- ${fields.device}`);
-    const signalled = await signalDevice(gladys, fields.device, config);
-    return { signalled };
+  async set_target_temperature(gladys, { fields, config }) {
+    logger.info(`Scene action set_target_temperature <- ${fields.device}`);
+    const id = heaterId(gladys, fields.device);
+    const temperature = Number(fields.temperature);
+    if (!Number.isFinite(temperature)) {
+      throw new Error('The temperature must be a number');
+    }
+    await runCommand(gladys, config, id, () => commands.target(config, id, temperature));
+    return { temperature: Math.round(temperature) };
+  },
+
+  async set_boost(gladys, { fields, config }) {
+    logger.info(`Scene action set_boost <- ${fields.device}`);
+    const id = heaterId(gladys, fields.device);
+    const boost = fields.boost === 'on';
+    await runCommand(gladys, config, id, () => commands.boost(config, id, boost));
+    return { boost };
+  },
+
+  async set_away_mode(gladys, { fields, config }) {
+    logger.info(`Scene action set_away_mode <- ${fields.device}`);
+    const id = heaterId(gladys, fields.device);
+    const away = fields.away === 'on';
+    const days = Number(fields.days) > 0 ? Math.round(Number(fields.days)) : undefined;
+    await runCommand(gladys, config, id, () => commands.away(config, id, away, days));
+    return { away };
+  },
+
+  async refresh_heaters(gladys, { config }) {
+    logger.info('Scene action refresh_heaters');
+    const heaters = await refreshAll(gladys, config);
+    return { count: heaters.length };
   },
 };
