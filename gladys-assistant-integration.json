@@ -1,16 +1,18 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "OSO Energy",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "OSO Energy water heaters: temperature, mode, power, boost",
+    "fr": "Intégration OSO Energy pour Gladys Assistant.",
+    "de": "OSO Energy-Integration für Gladys Assistant.",
+    "es": "Integración de OSO Energy para Gladys Assistant."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-oso-energy:1.0.0",
   "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
+  "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-oso-energy/main/cover.png",
+  "categories": ["climate", "energy"],
   "transports": ["local", "cloud"],
   "config_schema": [
     {
