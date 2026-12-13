@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the OSO Energy integration, created from the Gladys JavaScript template.
+- OSO Energy cloud integration: water heaters are discovered from your account (subscription key), with power, target temperature, boost, away mode, heating, water and hot-water readings, power and mode.
+- Scene triggers (connection changed, boost changed), scene actions (target temperature, boost, away mode, refresh) and a dashboard widget.
+- Documentation and manifest texts in English, French, German and Spanish.
+
+### Removed
+
+- The demo devices, weather provider and example scenes of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-oso-energy/commits/main

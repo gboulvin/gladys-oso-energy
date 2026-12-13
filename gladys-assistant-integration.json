@@ -4,78 +4,81 @@
   "name": "OSO Energy",
   "description": {
     "en": "OSO Energy water heaters: temperature, mode, power, boost",
-    "fr": "Intégration OSO Energy pour Gladys Assistant.",
-    "de": "OSO Energy-Integration für Gladys Assistant.",
-    "es": "Integración de OSO Energy para Gladys Assistant."
+    "fr": "Chauffe-eau OSO Energy : température, mode, puissance, boost",
+    "de": "OSO-Energy-Warmwasserspeicher: Temperatur, Modus, Leistung, Boost",
+    "es": "Termos OSO Energy: temperatura, modo, potencia y boost"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-oso-energy:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-oso-energy/main/cover.png",
   "categories": ["climate", "energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create a free account on the OSO Energy developer portal, subscribe to the water heater API and copy your subscription key below. Then open the Devices tab and scan to add your water heaters.",
+        "fr": "Créez un compte gratuit sur le portail développeur OSO Energy, abonnez-vous à l'API des chauffe-eau et copiez votre clé d'abonnement ci-dessous. Lancez ensuite une recherche dans l'onglet Appareils pour ajouter vos chauffe-eau.",
+        "de": "Erstellen Sie ein kostenloses Konto im OSO-Energy-Entwicklerportal, abonnieren Sie die Warmwasserspeicher-API und kopieren Sie Ihren Abonnementschlüssel unten. Starten Sie dann die Suche im Tab Geräte, um Ihre Speicher hinzuzufügen.",
+        "es": "Cree una cuenta gratuita en el portal de desarrolladores de OSO Energy, suscríbase a la API de termos y copie su clave de suscripción abajo. Después busque dispositivos en la pestaña Dispositivos para añadir sus termos."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://api.osoenergy.no/",
+          "label": {
+            "en": "OSO Energy developer portal",
+            "fr": "Portail développeur OSO Energy",
+            "de": "OSO-Energy-Entwicklerportal",
+            "es": "Portal de desarrolladores de OSO Energy"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "Subscription key",
+        "fr": "Clé d'abonnement",
+        "de": "Abonnementschlüssel",
+        "es": "Clave de suscripción"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Subscription key of the OSO Energy water heater API.",
+        "fr": "Clé d'abonnement de l'API chauffe-eau OSO Energy.",
+        "de": "Abonnementschlüssel der OSO-Energy-Warmwasserspeicher-API.",
+        "es": "Clave de suscripción de la API de termos de OSO Energy."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
+      },
+      "placeholder": {
+        "en": "e.g. 300",
+        "fr": "ex. 300",
+        "de": "z. B. 300",
+        "es": "p. ej. 300"
       },
       "required": false,
       "default": 300,
@@ -85,95 +88,463 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "heater_connection_changed",
+      "label": {
+        "en": "Water heater connection changed",
+        "fr": "Connexion du chauffe-eau modifiée",
+        "de": "Verbindung des Speichers geändert",
+        "es": "Conexión del termo modificada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A water heater went online or offline.",
+        "fr": "Un chauffe-eau est passé en ligne ou hors ligne.",
+        "de": "Ein Warmwasserspeicher ist online oder offline gegangen.",
+        "es": "Un termo se ha conectado o desconectado."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Water heater",
+            "fr": "Chauffe-eau",
+            "de": "Warmwasserspeicher",
+            "es": "Termo eléctrico"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "online",
+              "label": {
+                "en": "Online",
+                "fr": "En ligne",
+                "de": "Online",
+                "es": "En línea"
+              }
+            },
+            {
+              "value": "offline",
+              "label": {
+                "en": "Offline",
+                "fr": "Hors ligne",
+                "de": "Offline",
+                "es": "Sin conexión"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Water heater",
+            "fr": "Chauffe-eau",
+            "de": "Warmwasserspeicher",
+            "es": "Termo eléctrico"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "online",
+          "type": "boolean",
+          "label": {
+            "en": "Online",
+            "fr": "En ligne",
+            "de": "Online",
+            "es": "En línea"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heater_boost_changed",
+      "label": {
+        "en": "Boost changed",
+        "fr": "Boost modifié",
+        "de": "Boost geändert",
+        "es": "Boost modificado"
+      },
+      "description": {
+        "en": "The boost (extra energy) of a water heater started or stopped.",
+        "fr": "Le boost (énergie supplémentaire) d'un chauffe-eau a démarré ou s'est arrêté.",
+        "de": "Der Boost (Zusatzenergie) eines Speichers wurde gestartet oder beendet.",
+        "es": "El boost (energía extra) de un termo ha empezado o terminado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Water heater",
+            "fr": "Chauffe-eau",
+            "de": "Warmwasserspeicher",
+            "es": "Termo eléctrico"
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "Boost on",
+                "fr": "Boost actif",
+                "de": "Boost an",
+                "es": "Boost activo"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Boost off",
+                "fr": "Boost arrêté",
+                "de": "Boost aus",
+                "es": "Boost detenido"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Water heater",
+            "fr": "Chauffe-eau",
+            "de": "Warmwasserspeicher",
+            "es": "Termo eléctrico"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "boost",
+          "type": "boolean",
+          "label": {
+            "en": "Boost active",
+            "fr": "Boost actif",
+            "de": "Boost aktiv",
+            "es": "Boost activo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_target_temperature",
+      "label": {
+        "en": "Set the target temperature",
+        "fr": "Régler la température cible",
+        "de": "Zieltemperatur einstellen",
+        "es": "Ajustar la temperatura objetivo"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Aim for one water temperature all day long.",
+        "fr": "Vise une même température d'eau toute la journée.",
+        "de": "Eine feste Wassertemperatur für den ganzen Tag anstreben.",
+        "es": "Fija una misma temperatura del agua todo el día."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Water heater",
+            "fr": "Chauffe-eau",
+            "de": "Warmwasserspeicher",
+            "es": "Termo eléctrico"
+          },
           "required": true
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          },
+          "required": true,
+          "default": 65,
+          "min": 10,
+          "max": 80
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature set (°C)",
+            "fr": "Température réglée (°C)",
+            "de": "Eingestellte Temperatur (°C)",
+            "es": "Temperatura fijada (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_boost",
+      "label": {
+        "en": "Start or stop the boost",
+        "fr": "Démarrer ou arrêter le boost",
+        "de": "Boost starten oder beenden",
+        "es": "Activar o detener el boost"
+      },
+      "description": {
+        "en": "Heat up to the temperature limit, or go back to normal.",
+        "fr": "Chauffe jusqu'à la limite de température, ou reprend le mode normal.",
+        "de": "Bis zur Temperaturgrenze aufheizen oder zum Normalbetrieb zurückkehren.",
+        "es": "Calienta hasta el límite de temperatura o vuelve al modo normal."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Water heater",
+            "fr": "Chauffe-eau",
+            "de": "Warmwasserspeicher",
+            "es": "Termo eléctrico"
+          },
+          "required": true
+        },
+        {
+          "key": "boost",
+          "type": "select",
+          "label": {
+            "en": "Boost",
+            "fr": "Boost",
+            "de": "Boost",
+            "es": "Boost"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Activé",
+                "de": "An",
+                "es": "Activado"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Désactivé",
+                "de": "Aus",
+                "es": "Desactivado"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "boost",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Boost requested",
+            "fr": "Boost demandé",
+            "de": "Boost angefordert",
+            "es": "Boost solicitado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_away_mode",
+      "label": {
+        "en": "Set the away mode",
+        "fr": "Régler le mode absence",
+        "de": "Abwesenheitsmodus einstellen",
+        "es": "Ajustar el modo ausencia"
+      },
+      "description": {
+        "en": "Enable the away (holiday) mode for some days, or disable it.",
+        "fr": "Active le mode absence (vacances) pour quelques jours, ou le désactive.",
+        "de": "Aktiviert den Abwesenheitsmodus für einige Tage oder deaktiviert ihn.",
+        "es": "Activa el modo ausencia (vacaciones) unos días o lo desactiva."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Water heater",
+            "fr": "Chauffe-eau",
+            "de": "Warmwasserspeicher",
+            "es": "Termo eléctrico"
+          },
+          "required": true
+        },
+        {
+          "key": "away",
+          "type": "select",
+          "label": {
+            "en": "Away mode",
+            "fr": "Mode absence",
+            "de": "Abwesenheitsmodus",
+            "es": "Modo ausencia"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Activé",
+                "de": "An",
+                "es": "Activado"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Désactivé",
+                "de": "Aus",
+                "es": "Desactivado"
+              }
+            }
+          ]
+        },
+        {
+          "key": "days",
+          "type": "number",
+          "label": {
+            "en": "Duration (days)",
+            "fr": "Durée (jours)",
+            "de": "Dauer (Tage)",
+            "es": "Duración (días)"
+          },
+          "required": false,
+          "default": 30,
+          "min": 1,
+          "max": 365
+        }
+      ],
+      "outputs": [
+        {
+          "key": "away",
+          "type": "boolean",
+          "label": {
+            "en": "Away mode requested",
+            "fr": "Mode absence demandé",
+            "de": "Abwesenheitsmodus angefordert",
+            "es": "Modo ausencia solicitado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_heaters",
+      "label": {
+        "en": "Refresh the water heaters",
+        "fr": "Rafraîchir les chauffe-eau",
+        "de": "Warmwasserspeicher aktualisieren",
+        "es": "Actualizar los termos"
+      },
+      "description": {
+        "en": "Read the OSO Energy cloud now.",
+        "fr": "Lit le cloud OSO Energy immédiatement.",
+        "de": "Liest die OSO-Energy-Cloud sofort.",
+        "es": "Lee la nube de OSO Energy ahora."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Water heaters found",
+            "fr": "Chauffe-eau trouvés",
+            "de": "Gefundene Speicher",
+            "es": "Termos encontrados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "heater_status",
+      "label": {
+        "en": "Water heaters",
+        "fr": "Chauffe-eau",
+        "de": "Warmwasserspeicher",
+        "es": "Termos eléctricos"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Water temperature, power, mode and boost shortcuts.",
+        "fr": "Température de l'eau, puissance, mode et raccourcis boost.",
+        "de": "Wassertemperatur, Leistung, Modus und Boost-Schaltflächen.",
+        "es": "Temperatura del agua, potencia, modo y accesos al boost."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 30
     }
   ]
 }
