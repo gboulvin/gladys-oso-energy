@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
 ### Added
 
 - OSO Energy cloud integration: water heaters are discovered from your account (subscription key), with power, target temperature, boost, away mode, heating, water and hot-water readings, power and mode.
@@ -20,4 +22,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather provider and example scenes of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-oso-energy/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-oso-energy/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-oso-energy/releases/tag/v1.1.0
